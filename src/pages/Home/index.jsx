@@ -20,7 +20,7 @@ export default function Home() {
     <>
       <SEO
         title="Best Construction Company in Mumbai, Bhayander, Mira Road & Thane"
-        description="MaxBuild Infrastructure Pvt Ltd — the best construction company in Mumbai, Bhayander, Mira Road & Thane. We deliver world-class residential, commercial, and industrial construction projects. 450+ projects delivered. Get a free consultation today!"
+        description="MaxBuild Infrastructure Pvt Ltd — the best construction company in Mumbai, Bhayander, Mira Road & Thane. We deliver world-class residential, commercial, and industrial construction projects. 50+ projects delivered. Get a free consultation today!"
         path="/"
         keywords={[
           'best construction company Mumbai',

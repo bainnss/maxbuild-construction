@@ -7,6 +7,7 @@ import SectionTitle from '../ui/SectionTitle'
 import Button from '../ui/Button'
 import { ImageWithSkeleton } from '../ui/Skeleton'
 import { IMAGES } from '../../constants/images'
+import nathaniHeights from '../../assets/images/nathani-heights.png'
 import { fadeLeft, fadeRight } from '../../animations/variants'
 
 export default function AboutPreview() {
@@ -26,7 +27,7 @@ export default function AboutPreview() {
             className="relative lg:col-span-6"
           >
             <div className="img-zoom relative aspect-[4/5] overflow-hidden rounded-sm">
-              <ImageWithSkeleton src={IMAGES.about} alt="Modern MaxBuild commercial tower" className="h-full w-full" />
+              <ImageWithSkeleton src={nathaniHeights} alt="Nathani Heights by MaxBuild" className="h-full w-full" />
             </div>
             <motion.div
               style={{ y }}

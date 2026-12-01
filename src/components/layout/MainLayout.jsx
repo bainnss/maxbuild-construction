@@ -1,6 +1,5 @@
 import { Outlet, useLocation } from 'react-router-dom'
-import { useEffect } from 'react'
-import { AnimatePresence } from 'framer-motion'
+import { Suspense, useEffect } from 'react'
 import Navbar from './Navbar'
 import Footer from './Footer'
 import ScrollProgress from '../common/ScrollProgress'
@@ -10,6 +9,14 @@ import LoadingScreen from '../common/LoadingScreen'
 import PageTransition from './PageTransition'
 import CTABanner from '../common/CTABanner'
 import { useLenis } from '../../hooks/useLenis'
+
+function OutletFallback() {
+  return (
+    <div className="flex min-h-[60vh] items-center justify-center pt-28" role="status" aria-label="Loading page">
+      <div className="h-10 w-10 animate-pulse rounded-sm border border-accent/40 bg-accent/20" />
+    </div>
+  )
+}
 
 export default function MainLayout() {
   useLenis()
@@ -27,12 +34,12 @@ export default function MainLayout() {
       <ScrollProgress />
       <Navbar />
       <main id="main-content">
-        <AnimatePresence mode="wait">
+        <Suspense fallback={<OutletFallback />}>
           <PageTransition key={location.pathname}>
             <Outlet />
             {!hideStickyCta && <CTABanner />}
           </PageTransition>
-        </AnimatePresence>
+        </Suspense>
       </main>
       <Footer />
       <ScrollToTop />

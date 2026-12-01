@@ -19,7 +19,7 @@ export default function About() {
     <>
       <SEO
         title="About Us — Leading Construction Company Since 1998"
-        description="Learn about MaxBuild Infrastructure Pvt Ltd — Mumbai's trusted construction company since 1998. Our mission, values, leadership team, and 450+ landmark projects across Bhayander, Mira Road, Thane & Mumbai."
+        description="Learn about MaxBuild Infrastructure Pvt Ltd — Mumbai's trusted construction company since 1998. Our mission, values, leadership team, and 50+ landmark projects across Bhayander, Mira Road, Thane & Mumbai."
         path="/about"
         image={IMAGES.about}
         keywords={[
@@ -53,6 +53,28 @@ export default function About() {
               <ImageWithSkeleton src={IMAGES.office} alt="MaxBuild headquarters" className="h-full w-full" />
             </div>
           </div>
+
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="mt-14 rounded-sm border border-white/12 border-l-4 border-l-accent bg-navy-light/55 p-8 md:p-10 shadow-premium [.light_&]:border-slate-200 [.light_&]:border-l-accent-deep [.light_&]:bg-white"
+          >
+            <p className="text-xs font-semibold uppercase tracking-[0.26em] text-accent [.light_&]:text-accent-deep">
+              Our Foundation · Strategic Merger
+            </p>
+            <h3 className="mt-3 font-display text-2xl font-semibold text-white md:text-3xl [.light_&]:text-slate-900">
+              United Strength of{' '}
+              <span className="text-accent [.light_&]:text-accent-deep">S. Enterprises</span> &amp;{' '}
+              <span className="text-accent [.light_&]:text-accent-deep">Momin Enterprises</span>
+            </h3>
+            <p className="mt-4 max-w-4xl text-base leading-relaxed text-slate-200 md:text-lg [.light_&]:text-slate-700">
+              MaxBuild Infrastructure was established through the merger of two companies,{' '}
+              <strong className="font-semibold text-white [.light_&]:text-slate-900">S. Enterprises</strong> and{' '}
+              <strong className="font-semibold text-white [.light_&]:text-slate-900">Momin Enterprises</strong>, bringing together their collective expertise, experience, and strengths. By combining their skills, resources, and strategic vision, MaxBuild Infrastructure is committed to delivering excellence, driving innovation, and moving forward with confidence towards sustainable growth and success.
+            </p>
+          </motion.div>
         </Container>
       </section>
 

@@ -121,7 +121,7 @@ export const faqs = [
     category: 'General',
     question: 'Why should I choose MaxBuild over other construction companies in Bhayander?',
     answer:
-      'With 450+ projects delivered, 28 years of experience, and a 98% client retention rate, MaxBuild is the most trusted construction company in Bhayander and surrounding areas. We offer end-to-end construction services, transparent pricing, on-time delivery, and unmatched quality.',
+      'With 50+ projects delivered, 28 years of experience, and a 98% client retention rate, MaxBuild is the most trusted construction company in Bhayander and surrounding areas. We offer end-to-end construction services, transparent pricing, on-time delivery, and unmatched quality.',
   },
   {
     id: 12,
@@ -169,7 +169,7 @@ export const news = [
 ]
 
 export const statistics = [
-  { id: 1, value: 450, suffix: '+', label: 'Projects Delivered' },
+  { id: 1, value: 50, suffix: '+', label: 'Projects Delivered' },
   { id: 2, value: 28, suffix: '', label: 'Years of Excellence' },
   { id: 3, value: 12, suffix: 'M+', label: 'Sq Ft Built', prefix: '' },
   { id: 4, value: 98, suffix: '%', label: 'Client Retention' },
