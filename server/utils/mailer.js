@@ -181,7 +181,10 @@ function escapeHtml(value = '') {
         }
 
         const { transporter, isTest, testUser } = transportConfig
-        const to = process.env.CAREERS_EMAIL_TO || 'info@maxbuildinfra.com'
+        const to = (process.env.CAREERS_EMAIL_TO || 'info@maxbuildinfra.com')
+          .split(',')
+          .map((addr) => addr.trim())
+          .filter(Boolean)
         const from =
         process.env.SMTP_FROM ||
           `"MaxBuild Careers" <${process.env.SMTP_USER || testUser}>`

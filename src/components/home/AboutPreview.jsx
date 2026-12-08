@@ -29,12 +29,12 @@ export default function AboutPreview() {
             <div className="img-zoom relative aspect-[4/5] overflow-hidden rounded-sm">
               <ImageWithSkeleton src={nathaniHeights} alt="Nathani Heights by MaxBuild" className="h-full w-full" />
             </div>
-            <motion.div
+            {/* <motion.div
               style={{ y }}
               className="absolute -right-4 -bottom-8 hidden w-48 overflow-hidden rounded-sm border border-white/10 shadow-premium md:block lg:-right-8"
             >
               <ImageWithSkeleton src={IMAGES.aboutSecondary} alt="Construction craftsmanship" className="aspect-[3/4]" />
-            </motion.div>
+            </motion.div> */}
             <div className="absolute top-6 left-6 glass rounded-sm px-4 py-3">
               <p className="font-display text-3xl font-semibold text-white">28+</p>
               <p className="text-[10px] uppercase tracking-[0.2em] text-slate-300">Years Building</p>
