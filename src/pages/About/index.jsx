@@ -5,6 +5,7 @@ import SectionTitle from '../../components/ui/SectionTitle'
 import Timeline from '../../components/ui/Timeline'
 import Counter from '../../components/ui/Counter'
 import TeamCard from '../../components/team/TeamCard'
+import TrustedClients from '../../components/common/TrustedClients'
 import { ImageWithSkeleton } from '../../components/ui/Skeleton'
 import { IMAGES } from '../../constants/images'
 import { companyTimeline, statistics, values } from '../../data/content'
@@ -183,6 +184,8 @@ export default function About() {
           </div>
         </Container>
       </section>
+
+      <TrustedClients />
     </>
   )
 }

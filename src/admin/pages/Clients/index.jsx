@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Plus, Pencil, Trash2, Search, Building2 } from 'lucide-react'
+import { Plus, Pencil, Trash2, Search, Building2, Eye, EyeOff } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { useCmsStore } from '../../../store/cmsStore'
 import { clientSchema } from '../../validation/schemas'
@@ -36,7 +36,7 @@ export default function AdminClients() {
   const [editing, setEditing] = useState(null)
   const [deleteId, setDeleteId] = useState(null)
 
-  const list = clients || []
+  const list = useMemo(() => clients || [], [clients])
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -133,15 +133,33 @@ export default function AdminClients() {
               <div className="mt-3 flex gap-2">
                 <button
                   type="button"
+                  onClick={async () => {
+                    try {
+                      await updateClient(c.id, { published: !c.published })
+                      toast.success(c.published ? 'Client hidden' : 'Client published')
+                    } catch (err) {
+                      toast.error(err.message || 'Could not update visibility')
+                    }
+                  }}
+                  className="rounded-md border border-white/10 p-2 text-slate-300 hover:border-white/25 hover:text-white"
+                  aria-label={c.published ? `Hide ${c.name}` : `Publish ${c.name}`}
+                  title={c.published ? 'Hide from site' : 'Publish on site'}
+                >
+                  {c.published ? <Eye size={14} /> : <EyeOff size={14} />}
+                </button>
+                <button
+                  type="button"
                   onClick={() => openEdit(c)}
-                  className="rounded-md border border-white/10 p-2 text-slate-300"
+                  className="rounded-md border border-white/10 p-2 text-slate-300 hover:border-white/25 hover:text-white"
+                  aria-label={`Edit ${c.name}`}
                 >
                   <Pencil size={14} />
                 </button>
                 <button
                   type="button"
                   onClick={() => setDeleteId(c.id)}
-                  className="rounded-md border border-white/10 p-2 text-rose-300"
+                  className="rounded-md border border-white/10 p-2 text-rose-300 hover:border-rose-400/40"
+                  aria-label={`Delete ${c.name}`}
                 >
                   <Trash2 size={14} />
                 </button>
@@ -196,7 +214,12 @@ export default function AdminClients() {
                 name="logoUrl"
                 control={control}
                 render={({ field }) => (
-                  <ImageUploader label="Logo (optional)" value={field.value} onChange={field.onChange} />
+                  <ImageUploader
+                    label="Logo (optional)"
+                    value={field.value}
+                    onChange={field.onChange}
+                    fit="contain"
+                  />
                 )}
               />
               <Field label="Website URL" hint="Optional link">
@@ -234,7 +257,7 @@ export default function AdminClients() {
       <ConfirmModal
         open={Boolean(deleteId)}
         title="Remove client?"
-        description="They will no longer appear in the homepage client marquee."
+        description="They will no longer appear in the Trusted By / Esteemed Clients section on the website."
         onCancel={() => setDeleteId(null)}
         onConfirm={async () => {
           try {

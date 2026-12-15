@@ -12,6 +12,7 @@ export default function ImageUploader({
   values = [],
   onChangeMultiple,
   onReorder,
+  fit = 'cover',
 }) {
   const inputRef = useRef(null)
   const [dragging, setDragging] = useState(null)
@@ -78,8 +79,15 @@ export default function ImageUploader({
       </div>
 
       {!multiple && value && (
-        <div className="relative aspect-video overflow-hidden rounded-lg border border-white/10">
-          <img src={value} alt="" className="h-full w-full object-cover" />
+        <div className="relative aspect-video overflow-hidden rounded-lg border border-white/10 bg-navy/50">
+          <img
+            src={value}
+            alt=""
+            className={cn(
+              'h-full w-full',
+              fit === 'contain' ? 'object-contain p-4' : 'object-cover'
+            )}
+          />
           <button
             type="button"
             onClick={() => onChange?.('')}

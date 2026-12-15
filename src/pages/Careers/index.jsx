@@ -138,7 +138,7 @@ export default function Careers() {
         type: 'success',
         message:
           res.message ||
-          'Your application has been sent to our HR team at saadbains123786@gmail.com.',
+          'Your application has been sent to our HR team at info@maxbuildinfra.com.',
       })
       reset()
       setResumeFile(null)
@@ -215,396 +215,396 @@ export default function Careers() {
         </Container>
       </section>
 
-        {/* Open Roles Section */}
-        <section className="section-pad" id="open-roles">
-          <Container>
-                  <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-                    <SectionTitle
-                      eyebrow="Open Roles"
-                      title="Current opportunities."
-                      description="Explore active roles across our Mumbai, Bhayander, Mira Road, and Thane teams."
-                      className="mb-0"
-                    />
-                    <div className="relative w-full max-w-sm">
-                      <Search size={16} className="absolute top-1/2 left-4 -translate-y-1/2 text-slate-500" />
-                      <input
-                        type="search"
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        placeholder="Search roles or locations..."
-                        className="field pl-11"
-                      />
+      {/* Open Roles Section */}
+      <section className="section-pad" id="open-roles">
+        <Container>
+          <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <SectionTitle
+              eyebrow="Open Roles"
+              title="Current opportunities."
+              description="Explore active roles across our Mumbai, Bhayander, Mira Road, and Thane teams."
+              className="mb-0"
+            />
+            <div className="relative w-full max-w-sm">
+              <Search size={16} className="absolute top-1/2 left-4 -translate-y-1/2 text-slate-500" />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search roles or locations..."
+                className="field pl-11"
+              />
+            </div>
+          </div>
+
+          {departments.length > 1 && (
+            <div className="mb-8 flex flex-wrap gap-2">
+              {departments.map((dept) => (
+                <button
+                  key={dept}
+                  type="button"
+                  onClick={() => setDepartmentFilter(dept)}
+                  className={cn(
+                    'rounded-sm border px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] transition',
+                    departmentFilter === dept
+                      ? 'border-accent-deep bg-accent-deep text-white'
+                      : 'border-white/10 text-slate-400 hover:border-white/25 hover:text-white'
+                  )}
+                >
+                  {dept}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {!hydrated ? (
+            <div className="space-y-4">
+              {[1, 2, 3].map((n) => (
+                <div key={n} className="skeleton h-32 w-full rounded-sm" />
+              ))}
+            </div>
+          ) : filteredJobs.length === 0 ? (
+            <div className="rounded-sm border border-white/10 bg-navy-light/30 px-6 py-14 text-center">
+              <p className="font-display text-xl text-white">No matching open positions right now</p>
+              <p className="mt-2 text-sm text-slate-400">
+                Submit a general application below and we&apos;ll reach out when a matching role opens.
+              </p>
+            </div>
+          ) : (
+            <div className="divide-y divide-white/10 border-y border-white/10">
+              {filteredJobs.map((job) => (
+                <article
+                  key={job.id}
+                  className="flex flex-col gap-6 py-8 md:flex-row md:items-center md:justify-between"
+                >
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span className="rounded-sm border border-accent/30 bg-accent/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
+                        {job.department}
+                      </span>
+                      {job.openings > 1 && (
+                        <span className="text-xs text-slate-400">
+                          {job.openings} positions
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="mt-2.5 font-display text-2xl font-semibold text-white">
+                      {job.title}
+                    </h3>
+                    <p className="mt-2 max-w-2xl line-clamp-2 text-slate-400">
+                      {job.description}
+                    </p>
+                    <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs uppercase tracking-[0.15em] text-slate-400">
+                      <span className="inline-flex items-center gap-1.5">
+                        <MapPin size={13} className="text-accent" /> {job.location}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <Briefcase size={13} className="text-accent" /> {job.employmentType || job.type}
+                      </span>
+                      {job.experience && (
+                        <span className="inline-flex items-center gap-1.5">
+                          <Clock size={13} className="text-accent" /> {job.experience}
+                        </span>
+                      )}
+                      {job.salaryRange && (
+                        <span className="inline-flex items-center gap-1.5">
+                          <IndianRupee size={13} className="text-accent" /> {job.salaryRange}
+                        </span>
+                      )}
                     </div>
                   </div>
 
-                  {departments.length > 1 && (
-                    <div className="mb-8 flex flex-wrap gap-2">
-                      {departments.map((dept) => (
-                        <button
-                          key={dept}
-                          type="button"
-                          onClick={() => setDepartmentFilter(dept)}
-                          className={cn(
-                            'rounded-sm border px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] transition',
-                            departmentFilter === dept
-                              ? 'border-accent-deep bg-accent-deep text-white'
-                              : 'border-white/10 text-slate-400 hover:border-white/25 hover:text-white'
-                          )}
-                        >
-                          {dept}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-
-                  {!hydrated ? (
-                    <div className="space-y-4">
-                      {[1, 2, 3].map((n) => (
-                        <div key={n} className="skeleton h-32 w-full rounded-sm" />
-                      ))}
-                    </div>
-                  ) : filteredJobs.length === 0 ? (
-                    <div className="rounded-sm border border-white/10 bg-navy-light/30 px-6 py-14 text-center">
-                      <p className="font-display text-xl text-white">No matching open positions right now</p>
-                      <p className="mt-2 text-sm text-slate-400">
-                        Submit a general application below and we&apos;ll reach out when a matching role opens.
-                      </p>
-                    </div>
-                  ) : (
-                    <div className="divide-y divide-white/10 border-y border-white/10">
-                      {filteredJobs.map((job) => (
-                        <article
-                          key={job.id}
-                          className="flex flex-col gap-6 py-8 md:flex-row md:items-center md:justify-between"
-                        >
-                          <div className="min-w-0 flex-1">
-                            <div className="flex flex-wrap items-center gap-2.5">
-                              <span className="rounded-sm border border-accent/30 bg-accent/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
-                                {job.department}
-                              </span>
-                              {job.openings > 1 && (
-                                <span className="text-xs text-slate-400">
-                                  {job.openings} positions
-                                </span>
-                              )}
-                            </div>
-                            <h3 className="mt-2.5 font-display text-2xl font-semibold text-white">
-                              {job.title}
-                            </h3>
-                            <p className="mt-2 max-w-2xl line-clamp-2 text-slate-400">
-                              {job.description}
-                            </p>
-                            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs uppercase tracking-[0.15em] text-slate-400">
-                              <span className="inline-flex items-center gap-1.5">
-                                <MapPin size={13} className="text-accent" /> {job.location}
-                              </span>
-                              <span className="inline-flex items-center gap-1.5">
-                                <Briefcase size={13} className="text-accent" /> {job.employmentType || job.type}
-                              </span>
-                              {job.experience && (
-                                <span className="inline-flex items-center gap-1.5">
-                                  <Clock size={13} className="text-accent" /> {job.experience}
-                                </span>
-                              )}
-                              {job.salaryRange && (
-                                <span className="inline-flex items-center gap-1.5">
-                                  <IndianRupee size={13} className="text-accent" /> {job.salaryRange}
-                                </span>
-                              )}
-                            </div>
-                          </div>
-
-                          <div className="flex shrink-0 flex-wrap gap-3">
-                            <Button
-                              type="button"
-                              variant="secondary"
-                              onClick={() => setSelectedJob(job)}
-                            >
-                              View Details
-                            </Button>
-                            <Button type="button" onClick={() => handleApplyClick(job)}>
-                              Apply Now <ArrowUpRight size={16} />
-                            </Button>
-                          </div>
-                        </article>
-                      ))}
-                    </div>
-                  )}
-                </Container>
+                  <div className="flex shrink-0 flex-wrap gap-3">
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      onClick={() => setSelectedJob(job)}
+                    >
+                      View Details
+                    </Button>
+                    <Button type="button" onClick={() => handleApplyClick(job)}>
+                      Apply Now <ArrowUpRight size={16} />
+                    </Button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </Container>
       </section>
 
-            {/* Application Form Section */}
-            <section ref={formSectionRef} id="apply-form" className="section-pad bg-surface/40 scroll-mt-24">
-              <Container>
-                <div className="grid gap-12 lg:grid-cols-12">
-                  <div className="lg:col-span-5">
-                    <SectionTitle
-                      eyebrow="Apply Now"
-                      title="Submit your application."
-                      description="Tell us about your engineering, design, or site leadership background. Our HR desk reviews every application directly."
-                      className="mb-6"
+      {/* Application Form Section */}
+      <section ref={formSectionRef} id="apply-form" className="section-pad bg-surface/40 scroll-mt-24">
+        <Container>
+          <div className="grid gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <SectionTitle
+                eyebrow="Apply Now"
+                title="Submit your application."
+                description="Tell us about your engineering, design, or site leadership background. Our HR desk reviews every application directly."
+                className="mb-6"
+              />
+              <div className="space-y-4 rounded-sm border border-white/10 bg-navy-light/35 p-6 text-sm text-slate-300">
+                <p className="font-display text-base font-semibold text-white">
+                  What to expect after applying
+                </p>
+                <ul className="space-y-2.5 text-slate-400">
+                  <li>1. Application sent directly to HR (`info@maxbuildinfra.com`).</li>
+                  <li>2. Technical & portfolio screening within 3–5 business days.</li>
+                  <li>3. In-person or virtual interview with our Bhayander / Mumbai leads.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="rounded-sm border border-white/10 bg-navy-light/40 p-6 md:p-8 lg:col-span-7">
+              <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
+                <input type="hidden" {...register('jobId')} />
+
+                <div className="grid gap-5 md:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="career-name"
+                      className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate-400"
+                    >
+                      Full Name *
+                    </label>
+                    <input
+                      id="career-name"
+                      type="text"
+                      className="field"
+                      placeholder="Rahul Sharma"
+                      {...register('name', {
+                        required: 'Full name is required',
+                        minLength: { value: 2, message: 'Enter at least 2 characters' },
+                      })}
                     />
-                    <div className="space-y-4 rounded-sm border border-white/10 bg-navy-light/35 p-6 text-sm text-slate-300">
-                      <p className="font-display text-base font-semibold text-white">
-                        What to expect after applying
+                    {errors.name && (
+                      <p className="mt-1.5 text-sm text-rose-400" role="alert">
+                        {errors.name.message}
                       </p>
-                      <ul className="space-y-2.5 text-slate-400">
-                        <li>1. Application sent directly to HR (`saadbains123786@gmail.com`).</li>
-                        <li>2. Technical & portfolio screening within 3–5 business days.</li>
-                        <li>3. In-person or virtual interview with our Bhayander / Mumbai leads.</li>
-                      </ul>
-                    </div>
+                    )}
                   </div>
 
-                  <div className="rounded-sm border border-white/10 bg-navy-light/40 p-6 md:p-8 lg:col-span-7">
-                    <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
-                      <input type="hidden" {...register('jobId')} />
-
-                      <div className="grid gap-5 md:grid-cols-2">
-                        <div>
-                          <label
-                            htmlFor="career-name"
-                            className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate-400"
-                          >
-                            Full Name *
-                          </label>
-                          <input
-                            id="career-name"
-                            type="text"
-                            className="field"
-                            placeholder="Rahul Sharma"
-                            {...register('name', {
-                              required: 'Full name is required',
-                              minLength: { value: 2, message: 'Enter at least 2 characters' },
-                            })}
-                          />
-                          {errors.name && (
-                            <p className="mt-1.5 text-sm text-rose-400" role="alert">
-                              {errors.name.message}
-                            </p>
-                          )}
-                        </div>
-
-                        <div>
-                          <label
-                            htmlFor="career-email"
-                            className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate-400"
-                          >
-                            Email Address *
-                          </label>
-                          <input
-                            id="career-email"
-                            type="email"
-                            className="field"
-                            placeholder="rahul@example.com"
-                            {...register('email', {
-                              required: 'Email is required',
-                              pattern: {
-                                value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                                message: 'Enter a valid email address',
-                              },
-                            })}
-                          />
-                          {errors.email && (
-                            <p className="mt-1.5 text-sm text-rose-400" role="alert">
-                              {errors.email.message}
-                            </p>
-                          )}
-                        </div>
-                      </div>
-
-                      <div className="grid gap-5 md:grid-cols-2">
-                        <div>
-                          <label
-                            htmlFor="career-phone"
-                            className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate-400"
-                          >
-                            Phone Number *
-                          </label>
-                          <input
-                            id="career-phone"
-                            type="tel"
-                            className="field"
-                            placeholder="+91 98765 43210"
-                            {...register('phone', {
-                              required: 'Phone number is required',
-                              minLength: { value: 7, message: 'Enter a valid phone number' },
-                            })}
-                          />
-                          {errors.phone && (
-                            <p className="mt-1.5 text-sm text-rose-400" role="alert">
-                              {errors.phone.message}
-                            </p>
-                          )}
-                        </div>
-
-                        <div>
-                          <label
-                            htmlFor="career-experience"
-                            className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate-400"
-                          >
-                            Total Experience *
-                          </label>
-                          <input
-                            id="career-experience"
-                            type="text"
-                            className="field"
-                            placeholder="e.g. 4 Years / Fresher"
-                            {...register('experience', {
-                              required: 'Experience is required',
-                            })}
-                          />
-                          {errors.experience && (
-                            <p className="mt-1.5 text-sm text-rose-400" role="alert">
-                              {errors.experience.message}
-                            </p>
-                          )}
-                        </div>
-                      </div>
-
-                      <div>
-                          <label
-                            htmlFor="career-position"
-                            className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate-400"
-                          >
-                            Position Applied For *
-                          </label>
-                          <select
-                            id="career-position"
-                            className="field"
-                            defaultValue=""
-                            {...register('position', { required: 'Please select a position' })}
-                          >
-                            <option value="" disabled>
-                              Select an open position
-                            </option>
-                            {jobs.map((job) => (
-                              <option key={job.id} value={job.title}>
-                                {job.title} ({job.location})
-                              </option>
-                            ))}
-                            <option value="General Application">General Application</option>
-                          </select>
-                          {errors.position && (
-                            <p className="mt-1.5 text-sm text-rose-400" role="alert">
-                              {errors.position.message}
-                            </p>
-                          )}
-                        </div>
-
-                        <div>
-                          <label
-                            htmlFor="career-resume"
-                            className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate-400"
-                          >
-                            Resume / CV (PDF, DOC, DOCX · Max 5 MB) *
-                          </label>
-                          <div className="flex flex-wrap items-center gap-3 rounded-sm border border-dashed border-white/20 bg-navy/40 p-4">
-                            <input
-                              ref={fileInputRef}
-                              id="career-resume"
-                              type="file"
-                              accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-                              onChange={handleResumeChange}
-                              className="sr-only"
-                            />
-                            <button
-                              type="button"
-                              onClick={() => fileInputRef.current?.click()}
-                              className="inline-flex items-center gap-2 rounded-sm border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-white transition hover:border-accent hover:text-accent"
-                            >
-                              <Upload size={14} /> Choose File
-                            </button>
-                            {resumeFile ? (
-                              <div className="flex items-center gap-2 text-sm text-slate-200">
-                                <FileText size={15} className="text-accent" />
-                                <span className="max-w-[220px] truncate">{resumeFile.name}</span>
-                                <span className="text-xs text-slate-400">
-                                  ({(resumeFile.size / 1024 / 1024).toFixed(2)} MB)
-                                </span>
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    setResumeFile(null)
-                                    if (fileInputRef.current) fileInputRef.current.value = ''
-                                  }}
-                                  className="text-slate-400 hover:text-rose-400"
-                                  aria-label="Remove resume"
-                                >
-                                  <X size={14} />
-                                </button>
-                              </div>
-                            ) : (
-                              <span className="text-xs text-slate-400">No file selected</span>
-                            )}
-                          </div>
-                          {resumeError && (
-                            <p className="mt-1.5 text-sm text-rose-400" role="alert">
-                              {resumeError}
-                            </p>
-                          )}
-                        </div>
-
-                        <div>
-                          <label
-                            htmlFor="career-cover-letter"
-                            className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate-400"
-                          >
-                            Cover Letter *
-                          </label>
-                          <textarea
-                            id="career-cover-letter"
-                            rows={4}
-                            className="field resize-none"
-                            placeholder="Briefly highlight your relevant construction/engineering experience, key projects, and notice period..."
-                            {...register('coverLetter', {
-                              required: 'Cover letter is required',
-                              minLength: {
-                                value: 20,
-                                message: 'Please provide at least 20 characters',
-                              },
-                            })}
-                          />
-                          {errors.coverLetter && (
-                            <p className="mt-1.5 text-sm text-rose-400" role="alert">
-                              {errors.coverLetter.message}
-                            </p>
-                          )}
-                        </div>
-
-                        <div className="pt-2">
-                          <Button type="submit" size="lg" disabled={isSubmitting}>
-                            {isSubmitting ? 'Submitting Application...' : 'Submit Application'}
-                            <ArrowUpRight size={16} />
-                          </Button>
-                        </div>
-
-                        {submitStatus.message && (
-                          <div
-                            role="status"
-                            className={cn(
-                              'flex items-start gap-2.5 rounded-sm border p-4 text-sm',
-                              submitStatus.type === 'success'
-                                ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
-                                : 'border-rose-500/30 bg-rose-500/10 text-rose-300'
-                            )}
-                          >
-                            {submitStatus.type === 'success' ? (
-                              <CheckCircle2 size={18} className="mt-0.5 shrink-0" />
-                            ) : (
-                              <AlertCircle size={18} className="mt-0.5 shrink-0" />
-                            )}
-                            <span>{submitStatus.message}</span>
-                          </div>
-                        )}
-                    </form>
+                  <div>
+                    <label
+                      htmlFor="career-email"
+                      className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate-400"
+                    >
+                      Email Address *
+                    </label>
+                    <input
+                      id="career-email"
+                      type="email"
+                      className="field"
+                      placeholder="rahul@example.com"
+                      {...register('email', {
+                        required: 'Email is required',
+                        pattern: {
+                          value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                          message: 'Enter a valid email address',
+                        },
+                      })}
+                    />
+                    {errors.email && (
+                      <p className="mt-1.5 text-sm text-rose-400" role="alert">
+                        {errors.email.message}
+                      </p>
+                    )}
                   </div>
                 </div>
-              </Container>
-            </section>
 
-            {/* Job Details Modal */}
-            {selectedJob && (
+                <div className="grid gap-5 md:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="career-phone"
+                      className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate-400"
+                    >
+                      Phone Number *
+                    </label>
+                    <input
+                      id="career-phone"
+                      type="tel"
+                      className="field"
+                      placeholder="+91 98765 43210"
+                      {...register('phone', {
+                        required: 'Phone number is required',
+                        minLength: { value: 7, message: 'Enter a valid phone number' },
+                      })}
+                    />
+                    {errors.phone && (
+                      <p className="mt-1.5 text-sm text-rose-400" role="alert">
+                        {errors.phone.message}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="career-experience"
+                      className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate-400"
+                    >
+                      Total Experience *
+                    </label>
+                    <input
+                      id="career-experience"
+                      type="text"
+                      className="field"
+                      placeholder="e.g. 4 Years / Fresher"
+                      {...register('experience', {
+                        required: 'Experience is required',
+                      })}
+                    />
+                    {errors.experience && (
+                      <p className="mt-1.5 text-sm text-rose-400" role="alert">
+                        {errors.experience.message}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="career-position"
+                    className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate-400"
+                  >
+                    Position Applied For *
+                  </label>
+                  <select
+                    id="career-position"
+                    className="field"
+                    defaultValue=""
+                    {...register('position', { required: 'Please select a position' })}
+                  >
+                    <option value="" disabled>
+                      Select an open position
+                    </option>
+                    {jobs.map((job) => (
+                      <option key={job.id} value={job.title}>
+                        {job.title} ({job.location})
+                      </option>
+                    ))}
+                    <option value="General Application">General Application</option>
+                  </select>
+                  {errors.position && (
+                    <p className="mt-1.5 text-sm text-rose-400" role="alert">
+                      {errors.position.message}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="career-resume"
+                    className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate-400"
+                  >
+                    Resume / CV (PDF, DOC, DOCX · Max 5 MB) *
+                  </label>
+                  <div className="flex flex-wrap items-center gap-3 rounded-sm border border-dashed border-white/20 bg-navy/40 p-4">
+                    <input
+                      ref={fileInputRef}
+                      id="career-resume"
+                      type="file"
+                      accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                      onChange={handleResumeChange}
+                      className="sr-only"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => fileInputRef.current?.click()}
+                      className="inline-flex items-center gap-2 rounded-sm border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-white transition hover:border-accent hover:text-accent"
+                    >
+                      <Upload size={14} /> Choose File
+                    </button>
+                    {resumeFile ? (
+                      <div className="flex items-center gap-2 text-sm text-slate-200">
+                        <FileText size={15} className="text-accent" />
+                        <span className="max-w-[220px] truncate">{resumeFile.name}</span>
+                        <span className="text-xs text-slate-400">
+                          ({(resumeFile.size / 1024 / 1024).toFixed(2)} MB)
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setResumeFile(null)
+                            if (fileInputRef.current) fileInputRef.current.value = ''
+                          }}
+                          className="text-slate-400 hover:text-rose-400"
+                          aria-label="Remove resume"
+                        >
+                          <X size={14} />
+                        </button>
+                      </div>
+                    ) : (
+                      <span className="text-xs text-slate-400">No file selected</span>
+                    )}
+                  </div>
+                  {resumeError && (
+                    <p className="mt-1.5 text-sm text-rose-400" role="alert">
+                      {resumeError}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="career-cover-letter"
+                    className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate-400"
+                  >
+                    Cover Letter *
+                  </label>
+                  <textarea
+                    id="career-cover-letter"
+                    rows={4}
+                    className="field resize-none"
+                    placeholder="Briefly highlight your relevant construction/engineering experience, key projects, and notice period..."
+                    {...register('coverLetter', {
+                      required: 'Cover letter is required',
+                      minLength: {
+                        value: 20,
+                        message: 'Please provide at least 20 characters',
+                      },
+                    })}
+                  />
+                  {errors.coverLetter && (
+                    <p className="mt-1.5 text-sm text-rose-400" role="alert">
+                      {errors.coverLetter.message}
+                    </p>
+                  )}
+                </div>
+
+                <div className="pt-2">
+                  <Button type="submit" size="lg" disabled={isSubmitting}>
+                    {isSubmitting ? 'Submitting Application...' : 'Submit Application'}
+                    <ArrowUpRight size={16} />
+                  </Button>
+                </div>
+
+                {submitStatus.message && (
+                  <div
+                    role="status"
+                    className={cn(
+                      'flex items-start gap-2.5 rounded-sm border p-4 text-sm',
+                      submitStatus.type === 'success'
+                        ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
+                        : 'border-rose-500/30 bg-rose-500/10 text-rose-300'
+                    )}
+                  >
+                    {submitStatus.type === 'success' ? (
+                      <CheckCircle2 size={18} className="mt-0.5 shrink-0" />
+                    ) : (
+                      <AlertCircle size={18} className="mt-0.5 shrink-0" />
+                    )}
+                    <span>{submitStatus.message}</span>
+                  </div>
+                )}
+              </form>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* Job Details Modal */}
+      {selectedJob && (
         <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-navy/85 p-4 backdrop-blur-sm">
           <div className="my-10 w-full max-w-2xl rounded-sm border border-white/15 bg-navy-light p-6 shadow-premium md:p-8">
             <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
@@ -692,9 +692,9 @@ export default function Careers() {
               </Button>
             </div>
           </div>
-    </div >
+        </div >
       )
-}
+      }
     </>
   )
 }

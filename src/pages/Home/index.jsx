@@ -1,13 +1,13 @@
 import SEO from '../../components/common/SEO'
 import Hero from '../../components/home/Hero'
 import AboutPreview from '../../components/home/AboutPreview'
+import TrustedClients from '../../components/common/TrustedClients'
 import ServicesPreview from '../../components/home/ServicesPreview'
 import WhyChooseUs from '../../components/home/WhyChooseUs'
 import FeaturedProjects from '../../components/home/FeaturedProjects'
 import ProcessSection from '../../components/home/ProcessSection'
 import Industries from '../../components/home/Industries'
 import BeforeAfter from '../../components/home/BeforeAfter'
-import LogoCarousel from '../../components/home/LogoCarousel'
 import Testimonials from '../../components/home/Testimonials'
 import TeamPreview from '../../components/home/TeamPreview'
 import NewsPreview from '../../components/home/NewsPreview'
@@ -32,8 +32,8 @@ export default function Home() {
         ]}
       />
       <Hero />
-      <LogoCarousel />
       <AboutPreview />
+      <TrustedClients />
       <ServicesPreview />
       <WhyChooseUs />
       <FeaturedProjects />
