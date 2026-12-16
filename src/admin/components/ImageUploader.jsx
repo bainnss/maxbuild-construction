@@ -79,7 +79,12 @@ export default function ImageUploader({
       </div>
 
       {!multiple && value && (
-        <div className="relative aspect-video overflow-hidden rounded-lg border border-white/10 bg-navy/50">
+        <div
+          className={cn(
+            'relative aspect-video overflow-hidden rounded-lg border border-white/10',
+            fit === 'contain' ? 'bg-white' : 'bg-navy/50'
+          )}
+        >
           <img
             src={value}
             alt=""
