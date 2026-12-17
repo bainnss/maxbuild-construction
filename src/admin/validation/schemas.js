@@ -85,6 +85,7 @@ export const clientSchema = z.object({
   name: z.string().min(2, 'Client name is required'),
   logoUrl: z.string().optional(),
   websiteUrl: z.string().optional(),
+  displayMode: z.enum(['auto', 'original', 'light']).optional(),
   displayOrder: z.coerce.number().optional(),
   published: z.boolean().optional(),
 })

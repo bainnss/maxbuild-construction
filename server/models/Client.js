@@ -6,6 +6,11 @@ const clientSchema = new mongoose.Schema(
     name: { type: String, required: true },
     logoUrl: { type: String, default: '' },
     websiteUrl: { type: String, default: '' },
+    displayMode: {
+      type: String,
+      enum: ['auto', 'original', 'light'],
+      default: 'auto',
+    },
     displayOrder: { type: Number, default: 1 },
     published: { type: Boolean, default: true },
   },

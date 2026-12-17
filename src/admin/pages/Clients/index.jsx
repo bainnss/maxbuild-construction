@@ -14,12 +14,14 @@ import {
   AdminPageHeader,
   Field,
   inputClass,
+  selectClass,
 } from '../../components/ui/primitives'
 
 const defaults = {
   name: '',
   logoUrl: '',
   websiteUrl: '',
+  displayMode: 'auto',
   displayOrder: 1,
   published: true,
 }
@@ -224,6 +226,13 @@ export default function AdminClients() {
               />
               <Field label="Website URL" hint="Optional link">
                 <input className={inputClass} placeholder="https://" {...register('websiteUrl')} />
+              </Field>
+              <Field label="Logo Adaptation Mode" hint="Auto adapts dark logos for dark cards while keeping brand colors">
+                <select className={selectClass} {...register('displayMode')}>
+                  <option value="auto">Automatic (Recommended)</option>
+                  <option value="original">Original (No Adaptation)</option>
+                  <option value="light">Force Soft White</option>
+                </select>
               </Field>
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field label="Display Order">
